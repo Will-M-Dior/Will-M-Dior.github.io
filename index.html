@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire, Monique Yohana 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:       #C9A84C;
+    --gold-light: #E8D197;
+    --gold-pale:  #F5EBC8;
+    --bordeaux:   #6B0F2B;
+    --bordeaux-d: #420A1A;
+    --noir:       #0D0507;
+    --noir-soft:  #1A0B0F;
+    --cream:      #FDF6EC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 200;
+    overflow-x: hidden;
+  }
+
+  /* ── PARTICULES ── */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(107,15,43,0.55) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.10) 0%, transparent 60%),
+      var(--noir);
+    z-index: 0;
+  }
+
+  .crown-svg {
+    width: 90px;
+    margin-bottom: 1.5rem;
+    animation: floatCrown 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 16px rgba(201,168,76,0.6));
+    position: relative; z-index: 1;
+  }
+
+  @keyframes floatCrown {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  .hero-eyebrow {
+    font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 1s 0.3s both;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 60px rgba(201,168,76,0.35);
+    position: relative; z-index: 1;
+    animation: fadeUp 1s 0.5s both;
+  }
+
+  .hero-name span {
+    display: block;
+    font-style: italic;
+    font-size: 0.6em;
+    color: var(--cream);
+    opacity: 0.85;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    position: relative; z-index: 1;
+    animation: fadeUp 1s 0.7s both;
+  }
+
+  .hero-date {
+    font-size: clamp(0.75rem, 1.8vw, 0.95rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.8;
+    position: relative; z-index: 1;
+    animation: fadeUp 1s 0.9s both;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold);
+    opacity: 0.5;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 1;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  @keyframes bounce {
+    0%,100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+    50%      { opacity: 0.9; transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+
+  /* ── SÉPARATEUR ORNEMENTAL ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 4rem auto;
+    max-width: 600px;
+    justify-content: center;
+    opacity: 0.6;
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ornament-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── GALERIE PHOTO ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 220px);
+    gap: 12px;
+  }
+
+  .gallery-grid .photo-slot:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+  .gallery-grid .photo-slot:nth-child(2) { grid-column: 3; grid-row: 1 / 3; }
+  .gallery-grid .photo-slot:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .gallery-grid .photo-slot:nth-child(4) { grid-column: 2; grid-row: 2 / 4; }
+  .gallery-grid .photo-slot:nth-child(5) { grid-column: 1; grid-row: 3; }
+  .gallery-grid .photo-slot:nth-child(6) { grid-column: 3; grid-row: 3; }
+  .gallery-grid .photo-slot:nth-child(7) { display: none; } /* photo bonus visible sur clic */
+
+  .photo-slot {
+    position: relative;
+    background: var(--noir-soft);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .photo-slot:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(201,168,76,0.25);
+    border-color: rgba(201,168,76,0.5);
+    z-index: 2;
+  }
+
+  .photo-slot img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.4s ease;
+  }
+  .photo-slot:hover img { filter: brightness(1.05) saturate(1.1); }
+
+  /* Placeholder si pas encore de photo */
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: rgba(201,168,76,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .photo-placeholder svg { opacity: 0.35; }
+
+  .photo-num {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.25);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,3,6,0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 80vh; object-fit: contain; border: 1px solid rgba(201,168,76,0.3); }
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    color: var(--gold); font-size: 2rem; cursor: pointer; line-height: 1;
+    background: none; border: none;
+  }
+
+  /* ── MESSAGE ── */
+  .message-box {
+    position: relative;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3rem 3.5rem;
+    background: linear-gradient(135deg, rgba(107,15,43,0.15) 0%, rgba(13,5,7,0.5) 100%);
+    border-radius: 2px;
+  }
+
+  .message-box::before, .message-box::after {
+    content: '';
+    position: absolute;
+    width: 30px; height: 30px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .message-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .message-box::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .message-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.85;
+    color: var(--cream);
+    opacity: 0.92;
+  }
+
+  .message-signature {
+    margin-top: 2rem;
+    text-align: right;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.85rem;
+    top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--noir);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 0 8px rgba(201,168,76,0.4);
+  }
+
+  .timeline-year {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--cream);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  /* ── COMPTEUR ── */
+  .counter-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .counter-card {
+    background: rgba(107,15,43,0.12);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .counter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .counter-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* ── BOUTON MUSIQUE ── */
+  #music-btn {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 50;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(107,15,43,0.8);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #music-btn:hover { transform: scale(1.1); box-shadow: 0 0 16px rgba(201,168,76,0.35); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(4, 160px);
+    }
+    .gallery-grid .photo-slot:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+    .gallery-grid .photo-slot:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .gallery-grid .photo-slot:nth-child(3) { grid-column: 2; grid-row: 2; }
+    .gallery-grid .photo-slot:nth-child(4) { grid-column: 1; grid-row: 3; }
+    .gallery-grid .photo-slot:nth-child(5) { grid-column: 2; grid-row: 3; }
+    .gallery-grid .photo-slot:nth-child(6) { grid-column: 1 / 3; grid-row: 4; }
+    .message-box { padding: 2rem 1.5rem; }
+  }
+
+  /* ── REVEAL AU SCROLL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Toile de particules -->
+<canvas id="particles"></canvas>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Couronne SVG animée -->
+  <svg class="crown-svg" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 55 L10 20 L30 38 L50 8 L70 38 L90 20 L90 55 Z" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M10 55 H90" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="50" cy="8"  r="4" fill="#C9A84C"/>
+    <circle cx="10" cy="20" r="3" fill="#C9A84C"/>
+    <circle cx="90" cy="20" r="3" fill="#C9A84C"/>
+    <circle cx="30" cy="38" r="2.5" fill="#E8D197"/>
+    <circle cx="70" cy="38" r="2.5" fill="#E8D197"/>
+    <!-- pierres -->
+    <ellipse cx="35" cy="50" rx="4" ry="3" fill="#6B0F2B" stroke="#C9A84C" stroke-width="1"/>
+    <ellipse cx="50" cy="50" rx="4" ry="3" fill="#6B0F2B" stroke="#C9A84C" stroke-width="1"/>
+    <ellipse cx="65" cy="50" rx="4" ry="3" fill="#6B0F2B" stroke="#C9A84C" stroke-width="1"/>
+  </svg>
+
+  <p class="hero-eyebrow">✦ En l'honneur de ✦</p>
+
+  <h1 class="hero-name">
+    Monique
+    <span>Yohana</span>
+  </h1>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-date">Joyeux Anniversaire</p>
+
+  <div class="scroll-hint">Découvrir</div>
+</div>
+
+<!-- ══════════════════════════════════
+     GALERIE
+══════════════════════════════════ -->
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-line right"></div>
+</div>
+
+<section id="galerie">
+  <span class="section-label reveal">Galerie</span>
+  <h2 class="section-title reveal">Découvrir MONIQUE </h2>
+
+  <div class="gallery-grid reveal">
+
+    <!-- ======================================================
+         📸 PHOTO 1 — Remplace le src par le chemin de ta photo
+            Exemple : src="photo1.jpg"   ou  src="C:/Users/toi/Images/maman1.jpg"
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 1
+      </div>
+        <img src="IMG_5.jpg" alt="Monique"> 
+      <span class="photo-num">1</span>
+    </div>
+
+    <!-- ======================================================
+         📸 PHOTO 2
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 2
+      </div>
+        <img src="IMG_1.jpg" alt="Monique"> 
+      <span class="photo-num">2</span>
+    </div>
+
+    <!-- ======================================================
+         📸 PHOTO 3
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 3
+      </div>
+        <img src="IMG_4.jpg" alt="Monique">
+      <span class="photo-num">3</span>
+    </div>
+
+    <!-- ======================================================
+         📸 PHOTO 4
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 4
+      </div>
+        <img src="IMG_3.jpg" alt="Monique"> 
+      <span class="photo-num">4</span>
+    </div>
+
+    <!-- ======================================================
+         📸 PHOTO 5
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 5
+      </div>
+       <img src="IMG_2.jpg" alt="Monique">
+      <span class="photo-num">5</span>
+    </div>
+
+    <!-- ======================================================
+         📸 PHOTO 6
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 6
+      </div>
+        <img src="IMG_6.jpg" alt="Monique"> 
+      <span class="photo-num">6</span>
+    </div>
+
+    <!-- ======================================================
+         📸 PHOTO 7
+         ====================================================== -->
+    <div class="photo-slot" onclick="openLightbox(this)">
+      <div class="photo-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo 7
+      </div>
+       <img src="IMG_1.jpg" alt="Monique">
+      <span class="photo-num">7</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ══════════════════════════════════
+     MESSAGE DU CŒUR
+══════════════════════════════════ -->
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-line right"></div>
+</div>
+
+<section id="message">
+  <span class="section-label reveal">Un mot du cœur</span>
+  <h2 class="section-title reveal">Pour toi, Maman</h2>
+
+  <div class="message-box reveal">
+    <p class="message-quote">
+    Maman chérie,
+
+Joyeux anniversaire à toi, ma mère et mon père.
+
+Toute ma vie, tu as été deux en une : la force et la tendresse, l'autorité et la douceur, celle qui protège et celle qui console.  Tu as tout donné, souvent seule, sans jamais rien attendre en retour. Tes sacrifices, je les ai vus, même quand tu croyais les cacher. Tes nuits, tes fatigues, tes fins de mois serrées… tout cela, c'est l'amour le plus pur que j'aie jamais reçu.
+
+Aujourd'hui, je ne veux pas seulement fêter ta naissance. Je veux te dire merci du fond du ventre, du fond de l'âme. Merci d'avoir tenu bon. Merci d'avoir fait de moi ce que je suis.
+
+Tu es mon héroïne silencieuse. Mon exemple. Mon cœur.
+
+Repose-toi, maman. Laisse-toi aimer. Et sache que tout ce que tu as semé en moi revient vers toi, décuplé, aujourd'hui et pour toujours.
+
+Je t'aime plus que tout.
+
+Tes enfants.
+      Ce texte est entièrement à toi , il exprime ce que nos cœurs ressentent,
+      les souvenirs que nos  partageons, ta gratitude et ton amour.<br><br>
+      <!-- ✏️ FIN DU MESSAGE -->
+    </p>
+    <p class="message-signature">
+      Tes enfants
+      — Avec tout notre amour
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TIMELINE
+══════════════════════════════════ -->
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-line right"></div>
+</div>
+
+<section id="timeline">
+  <span class="section-label reveal">Son histoire</span>
+  <h2 class="section-title reveal">Une vie de lumière</h2>
+
+  <div class="timeline reveal">
+
+    <!-- ✏️ Modifie les années et les textes selon la vraie histoire de ta mère -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Le commencement</p>
+      <p class="timeline-text">Une étoile s'allume dans ce monde — Monique Yohana naît, portant en elle la grâce et la force d'une reine.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">La famille</p>
+      <p class="timeline-text">Elle devient mère — le plus beau titre du monde. Son amour, patient et infini, tisse la lumière autour de ceux qu'elle chérit.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">La force</p>
+      <p class="timeline-text">Avec élégance et détermination, elle affronte chaque épreuve et transforme chaque tempête en victoire silencieuse.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Aujourd'hui</p>
+      <p class="timeline-text">Elle rayonne toujours — plus belle, plus sage, plus précieuse que jamais. Ce jour lui appartient.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     COMPTEUR DE VIE
+══════════════════════════════════ -->
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-line right"></div>
+</div>
+
+<section id="counter">
+  <span class="section-label reveal">En chiffres</span>
+  <h2 class="section-title reveal">Une vie magnifique</h2>
+
+  <div class="counter-block reveal">
+    <div class="counter-card">
+      <span class="counter-num" id="c-annees">–</span>
+      <span class="counter-label">Années de vie</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" id="c-mois">–</span>
+      <span class="counter-label">Mois vécus</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" id="c-sourires">∞</span>
+      <span class="counter-label">Sourires offerts</span>
+    </div>
+    <div class="counter-card">
+      <span class="counter-num" id="c-amour">♾</span>
+      <span class="counter-label">Amour donné</span>
+    </div>
+  </div>
+
+  <p style="margin-top:1.5rem; font-size:0.7rem; color:rgba(201,168,76,0.45); letter-spacing:0.15em; text-align:center">
+    <!-- ✏️ Mets l'année de naissance de ta mère ici (remplace 1965) -->
+    <!-- L'âge se calcule automatiquement depuis l'année : var BIRTH_YEAR = 1965 dans le script -->
+  </p>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-line right"></div>
+</div>
+
+<footer>
+  <p class="footer-name">Monique Yohana</p>
+  <p class="footer-sub">✦ Joyeux Anniversaire ✦</p>
+</footer>
+
+<!-- Bouton musique (optionnel) -->
+<button id="music-btn" title="Ambiance musicale" onclick="toggleMusic()">♪</button>
+<audio id="bg-music" loop>
+  <source src="Happy Birday (Birthday Song) - Prince Djae.mp3" type="audio/mpeg"> 
+</audio>
+
+<!-- ══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════ -->
+<script>
+/* ── ANNÉE DE NAISSANCE ── */
+/* ✏️ Remplace 1965 par la vraie année de naissance de ta mère */
+const BIRTH_YEAR = 1976;
+
+/* ── PARTICULES DORÉES ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedY = -(Math.random() * 0.4 + 0.1);
+    this.speedX = (Math.random() - 0.5) * 0.2;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.life = 0;
+    this.maxLife = Math.random() * 300 + 150;
+    this.type = Math.random() < 0.3 ? 'diamond' : 'circle';
+  }
+  draw() {
+    const alpha = this.opacity * Math.sin((this.life / this.maxLife) * Math.PI);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = Math.random() < 0.5 ? '#C9A84C' : '#E8D197';
+    if (this.type === 'diamond') {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-this.size, -this.size, this.size * 2, this.size * 2);
+      ctx.restore();
+    } else {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.life++;
+    if (this.life >= this.maxLife || this.y < -10) this.reset();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal, .timeline-item');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ── COMPTEUR ANIMÉ ── */
+const now = new Date();
+const age = now.getFullYear() - BIRTH_YEAR;
+const mois = age * 12;
+
+function animateCount(el, target, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const id = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.round(start).toLocaleString('fr-FR');
+    if (start >= target) clearInterval(id);
+  }, 16);
+}
+
+const counterSection = document.getElementById('counter');
+const counterObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    animateCount(document.getElementById('c-annees'), age);
+    animateCount(document.getElementById('c-mois'), mois, 2200);
+    counterObserver.unobserve(counterSection);
+  }
+}, { threshold: 0.3 });
+counterObserver.observe(counterSection);
+
+/* ── LIGHTBOX ── */
+function openLightbox(slot) {
+  const img = slot.querySelector('img');
+  if (!img) return;
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+/* ── MUSIQUE ── */
+let musicPlaying = false;
+function toggleMusic() {
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+  if (!audio.src && !audio.querySelector('source')) return;
+  if (musicPlaying) { audio.pause(); btn.textContent = '♪'; }
+  else { audio.play(); btn.textContent = '❚❚'; }
+  musicPlaying = !musicPlaying;
+}
+</script>
+</body>
+</html>
